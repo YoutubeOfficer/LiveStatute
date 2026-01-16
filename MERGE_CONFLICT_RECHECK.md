@@ -229,7 +229,11 @@ main (d16b79a) + 6 commits (bc87678) → main (updated)
 # 1. 병합 충돌 테스트
 git fetch origin main
 git merge --no-commit --no-ff origin/main
-# 예상 결과: "Already up to date."
+# 예상 결과: "Already up to date." (충돌 없음)
+# 참고: "Already up to date"인 경우 MERGE_HEAD가 생성되지 않아 abort 불필요
+
+# 병합이 실제로 진행된 경우에만 abort 실행:
+# [ -f .git/MERGE_HEAD ] && git merge --abort
 
 # 2. 파일 차이 확인
 git diff origin/main...HEAD

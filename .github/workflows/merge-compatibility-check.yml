@@ -124,10 +124,14 @@ jobs:
       - name: Check merge conflicts
         run: |
           git fetch origin main
-          git merge --no-commit --no-ff origin/main || {
+          if git merge --no-commit --no-ff origin/main; then
+            # Check if there's an actual merge to abort (MERGE_HEAD exists)
+            if [ -f .git/MERGE_HEAD ]; then
+              git merge --abort
+            fi
+            echo "✅ No merge conflicts detected"
+          else
             echo "⚠️ Merge conflicts detected!"
             git merge --abort
             exit 1
-          }
-          git merge --abort
-          echo "✅ No merge conflicts detected"
+          fi
